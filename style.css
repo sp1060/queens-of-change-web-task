@@ -1,0 +1,240 @@
+/* ==========================================
+   1. GLOBAL SETUP & MODERN FONT RESET
+   ========================================== */
+/* ==========================================
+   1. GLOBAL SETUP & CUSTOM IMAGE BACKGROUND
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #3a3a3a;
+    line-height: 1.6;
+    padding: 40px 20px;
+    min-height: 100vh;
+
+    /* 1. Add your background image file name here */
+    background-image: url('background.jpg'); 
+    
+    /* 2. Scale the image perfectly so it never stretches or distorts */
+    background-size: cover; 
+    
+    /* 3. Center the image on the screen */
+    background-position: center; 
+    
+    /* 4. Keep the image locked in place so it doesn't move when scrolling */
+    background-attachment: fixed; 
+    
+    /* 5. A fallback color in case the image fails to load */
+    background-color: #fce4ec; 
+}
+/* ==========================================
+   2. MAIN LAYOUT CARD (Centers content)
+   ========================================== */
+.assignment-container {
+    background-color: #ffffff;
+    max-width: 800px;
+    margin: 0 auto; /* Centers the card horizontally */
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* Premium modern shadow */
+}
+/* Glass overlay effect to make text pop over any background image */
+.about-section, .values-section {
+    background-color: rgba(255, 255, 255, 0.85); /* Pure white with 85% opacity */
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(5px); /* Blurs the background image slightly behind the text cards */
+}
+
+/* ==========================================
+   3. TYPOGRAPHY STYLES
+   ========================================== */
+.main-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.main-header h1 {
+    color: #ff0000; /* Elegant dark pink magenta accent */
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: #08ff8c; /* Deep elegant purple accent */
+    font-weight: 500;
+}
+
+.about-section {
+    margin-bottom: 30px;
+}
+
+.about-section h2 {
+    color: #ad1457;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #f8bbd0;
+    padding-bottom: 5px;
+}
+
+/* ==========================================
+   4. RESPONSIVE IMAGE LAYOUT
+   ========================================== */
+.image-wrapper {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.image-wrapper img {
+    max-width: 100%; /* Prevents image from spilling off mobile screens */
+    height: auto;
+    border-radius: 8px;
+    border: 3px solid #f8bbd0;
+}
+
+/* ==========================================
+   5. CORE VALUES SECTION (The Missing Block!)
+   ========================================== */
+.values-section {
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+.values-section h2 {
+    color: #ad1457;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f8bbd0;
+    padding-bottom: 5px;
+}
+
+.values-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* Allows cards to wrap onto a new line safely on mobile screens */
+}
+
+.value-card {
+    background-color: #fdf7f9; /* Soft tint matching the site background */
+    flex: 1;
+    min-width: 200px; /* Forces cards to stack cleanly if the mobile screen gets narrow */
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #f8bbd0;
+    transition: transform 0.2s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-4px);
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(173, 20, 87, 0.1);
+}
+
+.value-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.value-card h3 {
+    color: #6a1b9a;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.value-card p {
+    font-size: 0.9rem;
+    color: #555555;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   6. UPGRADED CREATIVE BUTTON STYLES
+   ========================================== */
+.cta-section {
+    text-align: center; 
+    margin-top: 45px;
+    margin-bottom: 20px;
+}
+
+.action-btn {
+    /* High-vibrancy Blue Gradient (Royal Blue to Deep Indigo) */
+    background: linear-gradient(135deg, #0076ff 0%, #1e3c72 50%, #0a192f 100%);
+    background-size: 200% auto;
+    color: #ffffff;
+    border: none;
+    padding: 18px 48px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 50px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(0, 118, 255, 0.4); /* Blue Shadow */
+    
+    /* Attaches the pulsing animation */
+    animation: buttonPulseBlue 2s infinite;
+}
+
+/* Sliding gloss highlight reflection effect */
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-25deg);
+    transition: none;
+}
+
+/* Micro-interactions when hovering */
+.action-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 28px rgba(30, 60, 114, 0.5);
+    background-position: right center; /* Slides the blue gradient */
+}
+
+/* Triggers the light ray to sweep across on hover */
+.action-btn:hover::before {
+    left: 125%;
+    transition: all 0.7s ease-in-out;
+}
+
+/* Micro-interactions when clicked */
+.action-btn:active {
+    transform: translateY(-2px) scale(0.98);
+    box-shadow: 0 4px 10px rgba(0, 118, 255, 0.3);
+}
+
+/* Continuous Glowing Outer Blue Ring Animation */
+@keyframes buttonPulseBlue {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 118, 255, 0.5), 0 6px 20px rgba(0, 118, 255, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 18px rgba(0, 118, 255, 0), 0 6px 20px rgba(0, 118, 255, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 118, 255, 0), 0 6px 20px rgba(0, 118, 255, 0.4);
+    }
+}
+/* ==========================================
+   7. FOOTER LAYOUT
+   ========================================== */
+.site-footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #880e4f;
+    font-size: 0.9rem;
+}
